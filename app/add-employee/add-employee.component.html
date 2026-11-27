@@ -1,0 +1,48 @@
+<div class="breadcrumb">
+  <a routerLink="/view-employees">Directory</a>
+  <span>/</span>
+  <strong>Onboard Employee</strong>
+</div>
+
+<div class="card">
+  <h3>Onboard New Employee</h3>
+
+  <div *ngIf="message" class="alert success">{{ message }}</div>
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+  <form #employeeForm="ngForm" (ngSubmit)="addEmployee()">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="name" [(ngModel)]="newEmployee.name" required minlength="2" placeholder="e.g. Aarav Sharma">
+    </div>
+
+    <div class="form-group">
+      <label>Department</label>
+      <input type="text" name="dept" [(ngModel)]="newEmployee.dept" required list="deptOptions" placeholder="Select or type department">
+      <datalist id="deptOptions">
+        <option value="Engineering">
+        <option value="Product">
+        <option value="Data Science">
+        <option value="HR">
+        <option value="Finance">
+      </datalist>
+    </div>
+
+    <div class="form-group">
+      <label>Age</label>
+      <input type="number" name="age" [(ngModel)]="newEmployee.age" required min="18" placeholder="e.g. 26">
+    </div>
+
+    <div class="form-group">
+      <label>Annual Salary (INR)</label>
+      <input type="number" name="salary" [(ngModel)]="newEmployee.salary" required min="0" placeholder="e.g. 1200000">
+    </div>
+
+    <div class="button-row">
+      <a routerLink="/view-employees" class="btn btn-secondary">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="employeeForm.invalid || isSaving">
+        {{ isSaving ? 'Saving...' : 'Create Employee' }}
+      </button>
+    </div>
+  </form>
+</div>

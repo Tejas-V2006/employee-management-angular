@@ -1,0 +1,111 @@
+<div class="breadcrumb">
+  <span>Portal</span>
+  <span>/</span>
+  <strong>Employee Directory</strong>
+</div>
+
+<!-- Live Summary Metrics Strip -->
+<div class="stats-grid">
+  <div class="stat-box blue">
+    <span class="stat-label">Total Employees</span>
+    <span class="stat-value">{{ allEmployees.length }}</span>
+  </div>
+  <div class="stat-box emerald">
+    <span class="stat-label">Departments</span>
+    <span class="stat-value">{{ departments.length }}</span>
+  </div>
+  <div class="stat-box indigo">
+    <span class="stat-label">Average Compensation</span>
+    <span class="stat-value">{{ averageSalary | currency:'INR':'symbol':'1.0-0' }}</span>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="toolbar">
+    <div>
+      <h3>Employee Directory</h3>
+      <p class="subtitle">Manage active personnel, filter by team, or update records.</p>
+    </div>
+
+    <div class="controls">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (input)="applyFilters()"
+        placeholder="Filter name or dept..."
+        class="filter-input"
+      />
+      <div class="id-lookup">
+        <input type="number" [(ngModel)]="searchId" placeholder="Exact ID" min="1" />
+        <button type="button" class="btn btn-primary" (click)="findById()">Find ID</button>
+      </div>
+      <button type="button" class="btn btn-secondary" (click)="loadEmployees()">Reset</button>
+    </div>
+  </div>
+
+  <!-- Department Pill Navigation -->
+  <div class="dept-tabs" *ngIf="departments.length > 0">
+    <button
+      type="button"
+      class="dept-pill"
+      [class.active]="selectedDept === 'ALL'"
+      (click)="selectDept('ALL')"
+    >
+      All Teams ({{ allEmployees.length }})
+    </button>
+    <button
+      type="button"
+      class="dept-pill"
+      *ngFor="let dept of departments"
+      [class.active]="selectedDept === dept"
+      (click)="selectDept(dept)"
+    >
+      {{ dept }}
+    </button>
+  </div>
+
+  <div *ngIf="message" class="alert success">{{ message }}</div>
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="sortable" (click)="sortBy('id')">
+          ID {{ sortField === 'id' ? (sortAsc ? '↑' : '↓') : '' }}
+        </th>
+        <th class="sortable" (click)="sortBy('name')">
+          Employee {{ sortField === 'name' ? (sortAsc ? '↑' : '↓') : '' }}
+        </th>
+        <th>Department</th>
+        <th>Age</th>
+        <th class="sortable" (click)="sortBy('salary')">
+          Salary {{ sortField === 'salary' ? (sortAsc ? '↑' : '↓') : '' }}
+        </th>
+        <th class="actions-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td><span class="id-tag">#{{ emp.id }}</span></td>
+        <td>
+          <div class="emp-cell">
+            <span class="avatar">{{ emp.name.charAt(0) | uppercase }}</span>
+            <strong>{{ emp.name }}</strong>
+          </div>
+        </td>
+        <td><span class="dept-badge">{{ emp.dept }}</span></td>
+        <td>{{ emp.age }} yrs</td>
+        <td class="salary-cell">{{ emp.salary | currency:'INR':'symbol':'1.0-0' }}</td>
+        <td class="actions-cell">
+          <a [routerLink]="['/edit-employee', emp.id]" class="btn btn-edit">Edit</a>
+          <button type="button" class="btn btn-delete" (click)="deleteEmployee(emp.id)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="employees.length === 0">
+        <td colspan="6" class="empty-state">
+          No employees match your current filter.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

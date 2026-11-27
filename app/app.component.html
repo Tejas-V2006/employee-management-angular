@@ -1,0 +1,43 @@
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a routerLink="/view-employees" class="brand">
+        <span class="brand-mark">EP</span>
+        <span>EmployeePortal</span>
+      </a>
+
+      <nav class="nav-links">
+        <a routerLink="/view-employees" routerLinkActive="active">Directory</a>
+        <a routerLink="/add-employee" routerLinkActive="active">Onboard Employee</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <form class="quick-jump" (ngSubmit)="goToEmployee()">
+        <input
+          type="number"
+          name="quickEditId"
+          [(ngModel)]="quickEditId"
+          placeholder="Jump to ID #"
+          min="1"
+        />
+        <button type="submit" title="Edit Employee by ID">Go</button>
+      </form>
+      <a routerLink="/add-employee" class="nav-cta">+ New Hire</a>
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>EmployeePortal &bull; Internal HR Management System</span>
+    <div class="footer-links">
+      <a routerLink="/view-employees">All Employees</a>
+      <a routerLink="/add-employee">Add Record</a>
+    </div>
+  </div>
+</footer>
